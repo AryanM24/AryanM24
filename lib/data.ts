@@ -34,14 +34,14 @@ export const experiences: Item[] = [
     role: "Co-Founder & CTO",
     description: "ai first-aid guidance, $1.5k+ pre-seed",
     href: "https://www.aidsnap.com",
-    logo: "https://www.aidsnap.com/logo.png",
+    logo: "/media/logos/aidsnap.webp",
   },
   {
     name: "Mittal Tutoring",
     role: "Founder",
     description: "project-based python lessons, $3k+ revenue",
     href: "https://mittaltutoring.vercel.app",
-    logo: "/media/mittaltutor.webp",
+    logo: "/media/logos/mittal.webp",
   },
 ]
 
@@ -50,6 +50,7 @@ export const projects: Item[] = [
     name: "KODA Finance",
     description: "personal wealth management and investment tracking",
     href: "https://www.kodafinance.com",
+    logo: "/media/logos/koda.webp",
   },
 ]
 
