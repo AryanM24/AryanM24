@@ -1,49 +1,34 @@
 <a href="https://aryanm24.github.io/AryanM24/">
-  <img src=".github/assets/banner.svg" alt="Aryan Mittal. I build products and ship them." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wordmark-dark.svg">
+    <img src=".github/assets/wordmark-light.svg" alt="Aryan Mittal" height="56">
+  </picture>
 </a>
+<br>
+<samp>
+  <a href="https://aryanm24.github.io/AryanM24/">site</a> ·
+  <a href="https://www.usedrift.us">drift</a> ·
+  <a href="mailto:aryan.raj.mittal@gmail.com">email</a> ·
+  <a href="https://www.linkedin.com/in/aryan-mittal11/">linkedin</a>
+</samp>
+
+<br><br>
+
+I'm a founding engineer at **[Drift](https://www.usedrift.us)**, a personal agent you text. It remembers what you tell it, works inside the apps you already use, and writes back when you message it. That's where most of my hours go.
+
+The first thing I built that people actually relied on was an inventory app for my robotics team, because tools kept disappearing. They stopped disappearing. I've been building things like that ever since.
+
+#### Things I've made
+
+<img src="public/media/logos/aidsnap.webp" width="16" height="16"> &nbsp;**[AidSnap](https://www.aidsnap.com)** &nbsp;first-aid guidance from AI, where I'm co-founder and CTO<br>
+<img src="public/media/logos/koda.webp" width="16" height="16"> &nbsp;**[KODA Finance](https://www.kodafinance.com)** &nbsp;personal wealth management and investment tracking<br>
+<img src="public/media/logos/folio.webp" width="16" height="16"> &nbsp;**[Folio](https://github.com/AryanM24/folio)** &nbsp;every file you edit in one native Mac app, open source
+
+#### Research
+
+[Rutgers CS3 CityOS: GroundingEval at Scale](https://ortiz.rutgers.edu/blog/winlab-summer-2026-cs3/)<br>
+[EDUinject: Indirect Prompt Injection in Staged AI Agents for School Administration](https://github.com/AryanM24/njccic-agent-injection)
 
 <br>
 
-I go from idea to something people can use, then do it again. Right now that's **Drift**, where I'm a founding engineer.
-
-### `git log --ships`
-
-| | Ship | What it is | Role | Proof |
-|:-:|---|---|---|---|
-| 🟢 | **[Drift](https://www.usedrift.us)** | A proactive, private personal agent you can text | Founding engineer | Main focus |
-| 🟢 | **[AidSnap](https://www.aidsnap.com)** | AI first-aid guidance, on [Android](https://play.google.com/store/apps/details?id=com.aidsnap.app) | Co-founder, CTO | $1.5K+ pre-seed · Blue Ocean Top 100 |
-| 🟢 | **[KODA Finance](https://www.kodafinance.com)** | Wealth management and investment tracking | Builder | [Live app](https://app.kodafinance.com) |
-| 🟢 | **[Folio](https://github.com/AryanM24/folio)** | Every file you edit in one native Mac app | Builder | Open source |
-
-<sub>🟢 live &nbsp; 🟡 building &nbsp; ⚫ archived</sub>
-
-### Research
-
-- [Rutgers CS3 CityOS: GroundingEval at Scale](https://ortiz.rutgers.edu/blog/winlab-summer-2026-cs3/)
-- [EDUinject: Indirect Prompt Injection in Staged AI Agents for School Administration](https://github.com/AryanM24/njccic-agent-injection)
-
-### Now
-
-```diff
-+ Building Drift as a founding engineer
-+ Growing AidSnap past the pre-seed
-```
-
-### Reach me
-
-<a href="https://aryanm24.github.io/AryanM24/"><img src="https://img.shields.io/badge/portfolio-0f0d0c?style=for-the-badge&logo=githubpages&logoColor=ff6b2c" alt="Portfolio"></a>
-<a href="mailto:aryan.raj.mittal@gmail.com"><img src="https://img.shields.io/badge/email-0f0d0c?style=for-the-badge&logo=gmail&logoColor=ff6b2c" alt="Email"></a>
-<a href="https://www.linkedin.com/in/aryan-mittal11/"><img src="https://img.shields.io/badge/linkedin-0f0d0c?style=for-the-badge&logo=linkedin&logoColor=ff6b2c" alt="LinkedIn"></a>
-
-<details>
-<summary><sub>This repo is also my site</sub></summary>
-<br>
-
-The portfolio at [aryanm24.github.io/AryanM24](https://aryanm24.github.io/AryanM24/) is built from this repo: Next.js static export, deployed to GitHub Pages on every push to `main`. To add a project, edit [`lib/data.ts`](lib/data.ts).
-
-```bash
-npm install
-npm run dev
-```
-
-</details>
+<sub>Off the keyboard I DJ parties with a friend and play guitar. If you know a song that saves a dead dance floor, send it over.</sub>
