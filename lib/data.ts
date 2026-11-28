@@ -13,7 +13,7 @@ export const profile = {
 // The first `introVisible` paragraphs show by default, the rest sit behind "show more".
 export const intro = [
   "Hey, I'm Aryan",
-  "I'm the CTO of **AidSnap**, an AI assistant for first-aid guidance, and the founder of **Code4Hope**, a nonprofit that runs hackathons for social impact",
+  "I'm the CTO of **AidSnap**, an AI assistant for first-aid guidance",
   "I like taking an idea all the way to something people can actually use. That's how **KODA Finance** and **Mittal Tutoring** happened, and it's how the next thing will happen too",
   "Outside of building, I'm on **FRC**, in business club and the finance club, and always down to talk about AI, fintech or whatever you're working on",
   "I'm in the  and want to keep building things that **reach a lot of people**",
@@ -35,13 +35,6 @@ export const experiences: Item[] = [
     description: "ai first-aid guidance, $1.5k+ pre-seed",
     href: "https://www.aidsnap.com",
     logo: "https://www.aidsnap.com/logo.png",
-  },
-  {
-    name: "Code4Hope",
-    role: "Founder & CEO",
-    description: "hackathons for social impact, $5k+ raised",
-    href: "https://www.code4hope.net",
-    logo: "https://www.code4hope.net/c4hlogo.png",
   },
   {
     name: "Mittal Tutoring",

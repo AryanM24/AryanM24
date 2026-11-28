@@ -4,7 +4,7 @@
 
 <br>
 
-I go from idea to something people can use, then do it again. Right now that means first-aid AI at **AidSnap**, hackathons for social good at **Code4Hope**, and whatever I start next.
+I go from idea to something people can use, then do it again. Right now that means first-aid AI at **AidSnap**, and whatever I start next.
 
 ### `git log --ships`
 
@@ -12,7 +12,6 @@ I go from idea to something people can use, then do it again. Right now that mea
 |:-:|---|---|---|---|
 | 🟢 | **[AidSnap](https://www.aidsnap.com)** | AI first-aid guidance, on [Android](https://play.google.com/store/apps/details?id=com.aidsnap.app) | Co-founder, CTO | $1.5K+ pre-seed · Blue Ocean Top 100 |
 | 🟢 | **[KODA Finance](https://www.kodafinance.com)** | Wealth management and investment tracking | Builder | [Live app](https://app.kodafinance.com) |
-| 🟢 | **[Code4Hope](https://www.code4hope.net)** | Global nonprofit running social impact hackathons | Founder, CEO | $5K+ raised · 10+ person team |
 | 🟢 | **[Mittal Tutoring](https://mittaltutoring.vercel.app)** | Project-based Python lessons for beginners | Founder | $3K+ revenue |
 
 <sub>🟢 live &nbsp; 🟡 building &nbsp; ⚫ archived</sub>
@@ -21,7 +20,6 @@ I go from idea to something people can use, then do it again. Right now that mea
 
 ```diff
 + Growing AidSnap past the pre-seed
-+ Running the next Code4Hope hackathon
 + Picking a college to build at
 ```
 

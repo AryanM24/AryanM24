@@ -4,7 +4,7 @@ import { GeistMono } from "geist/font/mono"
 import { profile } from "@/lib/data"
 import "./globals.css"
 
-const description = `${profile.name}. CTO of AidSnap, founder of Code4Hope.`
+const description = `${profile.name}. CTO of AidSnap.`
 
 export const metadata: Metadata = {
   title: profile.name,
