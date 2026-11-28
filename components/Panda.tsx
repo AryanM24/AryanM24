@@ -284,11 +284,11 @@ export function Panda() {
   const [typing, setTyping] = useState(true)
 
   const place = useCallback(() => {
-    // keep the thread on screen, starting under the panda when there's room
+    // right-aligned bubbles end under the panda; keep the thread on screen
     const b = btn.current!.getBoundingClientRect()
     const w = wrap.current!.getBoundingClientRect()
-    const tw = Math.min(280, window.innerWidth - 24)
-    const left = Math.max(12, Math.min(window.innerWidth - tw - 12, b.left + 8))
+    const tw = Math.min(260, window.innerWidth - 24)
+    const left = Math.max(12, Math.min(window.innerWidth - tw - 12, b.right - tw + 16))
     setBubbleX(left - w.left)
   }, [])
 
@@ -346,8 +346,6 @@ export function Panda() {
   }, [open, hide])
 
   const mouseOnly = (fn: () => void) => (e: React.PointerEvent) => e.pointerType === "mouse" && fn()
-  const handle = profile.links.github.replace("https://", "")
-  const linkedin = profile.links.linkedin.replace("https://www.", "").replace(/\/$/, "")
 
   return (
     <div className="panda" ref={wrap}>
@@ -390,16 +388,19 @@ export function Panda() {
         ) : (
           <>
             <p className="msg">hey, I&apos;m aryan&apos;s panda</p>
-            <p className="msg">you can find him here</p>
-            <a className="msg link" href={profile.links.github} target="_blank" rel="noopener noreferrer">
-              {handle}
-            </a>
-            <a className="msg link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-              {linkedin}
-            </a>
-            <a className="msg link tail" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
+            <p className="msg">
+              find him on{" "}
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>{" "}
+              or{" "}
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </p>
+            <p className="msg tail">
+              or just <a href={`mailto:${profile.email}`}>email him</a>
+            </p>
             <button
               type="button"
               className="receipt"
