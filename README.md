@@ -10,11 +10,18 @@ I go from idea to something people can use, then do it again. Right now that mea
 
 | | Ship | What it is | Role | Proof |
 |:-:|---|---|---|---|
+| 🟢 | **[Drift](https://www.usedrift.us)** | Personal assistant for mail, calendar and tasks, over web chat and iMessage | Builder | Live |
 | 🟢 | **[AidSnap](https://www.aidsnap.com)** | AI first-aid guidance, on [Android](https://play.google.com/store/apps/details?id=com.aidsnap.app) | Co-founder, CTO | $1.5K+ pre-seed · Blue Ocean Top 100 |
 | 🟢 | **[KODA Finance](https://www.kodafinance.com)** | Wealth management and investment tracking | Builder | [Live app](https://app.kodafinance.com) |
+| 🟢 | **[Folio](https://github.com/AryanM24/folio)** | Every file you edit in one native Mac app | Builder | Open source |
 | 🟢 | **[Mittal Tutoring](https://mittaltutoring.vercel.app)** | Project-based Python lessons for beginners | Founder | $3K+ revenue |
 
 <sub>🟢 live &nbsp; 🟡 building &nbsp; ⚫ archived</sub>
+
+### Research
+
+- [Rutgers CS3 CityOS: GroundingEval at Scale](https://ortiz.rutgers.edu/blog/winlab-summer-2026-cs3/)
+- [EDUinject: Indirect Prompt Injection in Staged AI Agents for School Administration](https://github.com/AryanM24/njccic-agent-injection)
 
 ### Now
 
