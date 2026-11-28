@@ -4,10 +4,10 @@ import { GeistMono } from "geist/font/mono"
 import { profile } from "@/lib/data"
 import "./globals.css"
 
-const description = `${profile.name}. ${profile.intro}`
+const description = `${profile.name}. CTO of AidSnap, founder of Code4Hope.`
 
 export const metadata: Metadata = {
-  title: { default: `${profile.name} · ships things`, template: `%s · ${profile.name}` },
+  title: profile.name,
   description,
   authors: [{ name: profile.name, url: profile.links.github }],
   openGraph: { title: profile.name, description, type: "website" },

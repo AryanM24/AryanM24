@@ -34,16 +34,13 @@
         <text x="24" fill="#ff6b2c">8d3dbe8</text><circle cx="106" cy="-5" r="4" fill="#5fd38d"/><text x="122" fill="#f3efe8">KODA Finance</text><text x="448" text-anchor="end" fill="#8a847b">Builder</text>
       </g>
       <g transform="translate(0 176)">
-        <text x="24" fill="#ff6b2c">d2be853</text><circle cx="106" cy="-5" r="4" fill="#5fd38d"/><text x="122" fill="#f3efe8">Signifyr</text><text x="448" text-anchor="end" fill="#8a847b">Builder</text>
-      </g>
-      <g transform="translate(0 208)">
         <text x="24" fill="#ff6b2c">58a7730</text><circle cx="106" cy="-5" r="4" fill="#5fd38d"/><text x="122" fill="#f3efe8">Code4Hope</text><text x="448" text-anchor="end" fill="#8a847b">Founder, CEO</text>
       </g>
-      <g transform="translate(0 240)">
+      <g transform="translate(0 208)">
         <text x="24" fill="#ff6b2c">10d9cb0</text><circle cx="106" cy="-5" r="4" fill="#5fd38d"/><text x="122" fill="#f3efe8">Mittal Tutoring</text><text x="448" text-anchor="end" fill="#8a847b">Founder</text>
       </g>
-      <text x="24" y="282" fill="#b5afa6"><tspan fill="#ff6b2c">$</tspan> next</text>
-      <rect x="82" y="270" width="9" height="15" fill="#ff6b2c">
+      <text x="24" y="250" fill="#b5afa6"><tspan fill="#ff6b2c">$</tspan> next</text>
+      <rect x="82" y="238" width="9" height="15" fill="#ff6b2c">
         <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/>
       </rect>
     </g>

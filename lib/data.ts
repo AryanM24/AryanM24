@@ -1,13 +1,7 @@
 // The only file you need to touch to update the site.
-// New project? Add an object to `ships` (newest first). New role? Add to `roles`.
 
 export const profile = {
   name: "Aryan Mittal",
-  handle: "aryanm24",
-  headline: "I build products and ship them",
-  intro:
-    "Engineer and founder. CTO of AidSnap, founder of Code4Hope. I go from idea to something people can use, then do it again.",
-  location: "",
   email: "aryan.raj.mittal@gmail.com",
   links: {
     github: "https://github.com/AryanM24",
@@ -15,98 +9,63 @@ export const profile = {
   },
 }
 
-// What you're focused on right now. Keep it to 3 lines, update it every few months.
-export const now = [
-  "Growing AidSnap past the pre-seed",
-  "Running the next Code4Hope hackathon",
-  "Picking a college to build at",
+// Intro paragraphs. Wrap words in **double asterisks** to highlight them.
+// The first `introVisible` paragraphs show by default, the rest sit behind "show more".
+export const intro = [
+  "Hey, I'm Aryan",
+  "I'm the CTO of **AidSnap**, an AI assistant for first-aid guidance, and the founder of **Code4Hope**, a nonprofit that runs hackathons for social impact",
+  "I like taking an idea all the way to something people can actually use. That's how **KODA Finance** and **Mittal Tutoring** happened, and it's how the next thing will happen too",
+  "Outside of building, I'm on **FRC**, in business club and the finance club, and always down to talk about AI, fintech or whatever you're working on",
+  "I'm in the  and want to keep building things that **reach a lot of people**",
 ]
+export const introVisible = 2
 
-export type Status = "live" | "building" | "archived"
-
-export type Ship = {
-  id: string // short slug, shown as a hash-style tag
+export type Item = {
   name: string
-  role: string
-  blurb: string
-  status: Status
-  proof?: string // the one number or result worth bragging about
-  links: { label: string; href: string }[]
-  media?: { type: "video" | "image"; src: string; poster?: string; alt: string; shape: "phone" | "wide" }
+  role?: string
+  description: string
+  href: string
+  logo?: string // URL or a path under /public
 }
 
-export const ships: Ship[] = [
+export const experiences: Item[] = [
   {
-    id: "aidsnap",
     name: "AidSnap",
-    role: "Co-founder, CTO",
-    blurb: "An AI assistant that gives you first-aid guidance when it matters",
-    status: "live",
-    proof: "$1.5K+ pre-seed, Blue Ocean Top 100",
-    links: [
-      { label: "aidsnap.com", href: "https://www.aidsnap.com" },
-      { label: "Play Store", href: "https://play.google.com/store/apps/details?id=com.aidsnap.app" },
-    ],
-    media: { type: "video", src: "/media/aidsnap.mp4", poster: "/media/aidsnap-poster.webp", alt: "AidSnap app walkthrough", shape: "phone" },
+    role: "Co-Founder & CTO",
+    description: "ai first-aid guidance, $1.5k+ pre-seed",
+    href: "https://www.aidsnap.com",
+    logo: "https://www.aidsnap.com/logo.png",
   },
   {
-    id: "koda",
-    name: "KODA Finance",
-    role: "Builder",
-    blurb: "Personal wealth management and investment tracking in one place",
-    status: "live",
-    links: [
-      { label: "kodafinance.com", href: "https://www.kodafinance.com" },
-      { label: "Open the app", href: "https://app.kodafinance.com" },
-    ],
-    media: { type: "image", src: "/media/koda.webp", alt: "KODA Finance dashboard", shape: "wide" },
-  },
-  {
-    id: "signifyr",
-    name: "Signifyr",
-    role: "Builder",
-    blurb: "A free, open source API that transcribes sign language live",
-    status: "live",
-    links: [{ label: "signifyr.co", href: "https://www.signifyr.co" }],
-  },
-  {
-    id: "code4hope",
     name: "Code4Hope",
-    role: "Founder, CEO",
-    blurb: "A global nonprofit running hackathons for social impact, with a 10+ person international team",
-    status: "live",
-    proof: "$5K+ raised for digital divide charities",
-    links: [
-      { label: "code4hope.net", href: "https://www.code4hope.net" },
-      { label: "Blog", href: "https://blogs.code4hope.net" },
-    ],
+    role: "Founder & CEO",
+    description: "hackathons for social impact, $5k+ raised",
+    href: "https://www.code4hope.net",
+    logo: "https://www.code4hope.net/c4hlogo.png",
   },
   {
-    id: "mittal-tutoring",
     name: "Mittal Tutoring",
     role: "Founder",
-    blurb: "Project-based Python lessons for beginners, with a curriculum I wrote and teach",
-    status: "live",
-    proof: "$3K+ revenue, 5+ students",
-    links: [{ label: "mittaltutoring.vercel.app", href: "https://mittaltutoring.vercel.app" }],
+    description: "project-based python lessons, $3k+ revenue",
+    href: "https://mittaltutoring.vercel.app",
+    logo: "/media/mittaltutor.webp",
   },
 ]
 
-export const roles = [
-  { org: "Code4Hope", title: "Founder, CEO", period: "2024 – now" },
-  { org: "AidSnap", title: "Co-founder, CTO", period: "2024 – now" },
-  { org: "Mittal Tutoring", title: "Founder", period: "2024 – now" },
+export const projects: Item[] = [
+  {
+    name: "KODA Finance",
+    description: "personal wealth management and investment tracking",
+    href: "https://www.kodafinance.com",
+  },
 ]
 
-export const education = {
-  school: "High School",
-  period: "",
-  notes: ["AP Computer Science", "FRC Robotics, Team", "cyber club", "business club", "finance club", "Math Club"],
-}
+// Shows `showFirst` items per list, the rest behind "show N more"
+export const showFirst = 3
 
 export const research = [
-  "Applications of AI in healthcare technology",
-  "Fintech innovation and market analysis",
+  { title: "Applications of AI in Healthcare Technology", href: "", date: "" },
+  { title: "Fintech Innovation and Market Analysis", href: "", date: "" },
 ]
 
-export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p}`
+export const asset = (p: string) => (p.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${p}` : p)
