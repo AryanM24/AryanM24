@@ -86,19 +86,26 @@ p {
 
 .page {
   max-width: 1052px;
-  padding: 48px max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+  padding: 48px max(var(--gutter), env(safe-area-inset-right)) max(96px, calc(env(safe-area-inset-bottom) + 48px))
+    max(var(--gutter), env(safe-area-inset-left));
 }
 
 /* header */
 
 .head {
+  position: relative;
+  z-index: 10; /* keeps the panda bubble above the sections, which are their own layers while animating */
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   margin-bottom: 20px;
 }
 
 .head h1 {
   display: flex;
   align-items: baseline;
-  font-size: clamp(36px, 6vw, 52px);
+  font-size: clamp(32px, 9vw, 52px);
+  flex-shrink: 0;
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.035em;
@@ -177,17 +184,116 @@ strong {
 }
 
 .items {
+  position: relative;
   display: grid;
-  gap: 18px;
-  margin-bottom: 18px;
+  max-width: 664px;
+  margin: -10px -12px 8px;
 }
 
 .item {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
+  padding: 10px 12px;
+  border-radius: 12px;
   touch-action: manipulation;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.item:focus-visible {
+  outline-offset: 0;
+  border-radius: 12px;
+}
+
+/* one shared highlight that slides between rows */
+.hl {
+  position: absolute;
+  inset: 0 0 auto;
+  border-radius: 12px;
+  background: oklch(1 0 0 / 0.05);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.04);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    height var(--dur-fast) var(--ease-out),
+    opacity var(--dur-quick) var(--ease-out);
+}
+
+.hl.on {
+  opacity: 1;
+}
+
+.hl.snap {
+  transition: opacity var(--dur-quick) var(--ease-out);
+}
+
+/* site preview beside the list, only with a mouse and room for it */
+.preview {
+  display: none;
+  position: absolute;
+  top: -94px;
+  left: calc(100% + 40px);
+  width: 300px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--raised);
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 24px 48px -16px oklch(0 0 0 / 0.6);
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-quick) var(--ease-out),
+    scale var(--dur-quick) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+
+.preview.on {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--dur-fast);
+}
+
+.preview.snap {
+  transition-property: opacity, scale;
+}
+
+.preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity var(--dur-fast) ease-in-out,
+    filter var(--dur-fast) ease-in-out;
+}
+
+.preview img.active {
+  opacity: 1;
+  filter: none;
+}
+
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .preview {
+    display: block;
+  }
+}
+
+/* touch: the row itself lights up while pressed */
+@media (hover: none) {
+  .item:active {
+    background: oklch(1 0 0 / 0.05);
+  }
 }
 
 .logo {
@@ -271,35 +377,6 @@ strong {
   white-space: nowrap;
 }
 
-/* footer */
-
-.foot {
-  margin: 96px max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
-  padding: 16px 0 max(24px, calc(env(safe-area-inset-bottom) + 12px));
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-}
-
-.foot a {
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  touch-action: manipulation;
-  transition-property: color, scale;
-  transition-duration: var(--dur-quick);
-  transition-timing-function: var(--ease-out);
-}
-
-.foot a:active {
-  scale: 0.96;
-  color: var(--strong);
-}
-
 /* hover only where a real pointer exists, so taps don't leave sticky hover states */
 @media (hover: hover) and (pointer: fine) {
   .toggle:hover {
@@ -308,8 +385,7 @@ strong {
   }
 
   .item:hover .item-name,
-  .row a:hover,
-  .foot a:hover {
+  .row a:hover {
     color: var(--accent);
   }
 }
@@ -342,12 +418,9 @@ strong {
     margin-bottom: 14px;
   }
 
-  .items {
-    gap: 20px;
-  }
 
-  .foot {
-    margin-top: 64px;
+  .page {
+    padding-bottom: max(64px, calc(env(safe-area-inset-bottom) + 40px));
   }
 }
 
@@ -393,5 +466,119 @@ strong {
 @media (prefers-reduced-motion: reduce) {
   .dots {
     transition: none;
+  }
+}
+
+/* ───────── panda ───────── */
+
+.panda {
+  position: relative;
+  flex: 1;
+  min-width: 64px;
+  max-width: 220px;
+  height: 36px;
+}
+
+.panda canvas {
+  display: block;
+  height: 36px;
+  image-rendering: pixelated;
+}
+
+.panda-hit {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bubble {
+  position: absolute;
+  top: calc(100% + 12px);
+  z-index: 20;
+  display: grid;
+  width: min(232px, calc(100vw - 24px));
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.08),
+    0 20px 40px -12px oklch(0 0 0 / 0.6);
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  transform-origin: top left;
+}
+
+.bubble[hidden] {
+  display: none;
+}
+
+.bubble-title {
+  padding: 6px 10px 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bubble a,
+.bubble-sound {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--strong);
+  transition: background-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+}
+
+.bubble a:active,
+.bubble-sound:active {
+  background: oklch(1 0 0 / 0.06);
+}
+
+.bubble-sound {
+  margin-top: 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: none;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bubble a:hover {
+    background: oklch(1 0 0 / 0.06);
+    color: var(--accent);
+  }
+
+  .bubble-sound:hover {
+    color: var(--strong);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.97;
+      translate: 0 -4px;
+    }
+  }
+
+  .bubble.on {
+    animation: pop var(--dur-fast) var(--ease-out);
   }
 }
