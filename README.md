@@ -31,4 +31,4 @@ The first thing I built that people actually relied on was an inventory app for 
 
 <br>
 
-<sub>Off the keyboard I DJ parties with a friend and play guitar. If you know a song that saves a dead dance floor, send it over.</sub>
+<sub>Off the keyboard I love hanging out with friends, eating nyc pizza, and listening to house music.</sub>
