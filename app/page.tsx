@@ -6,20 +6,23 @@ import { Dots } from "@/components/Dots"
 const rich = (text: string) =>
   text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
 
+// keep "pre-seed" / "first-aid" from splitting across lines on narrow screens
+const noBreakHyphens = (t: string) => t.replace(/(\w)-(\w)/g, "$1\u2011$2")
+
 function Entry({ item }: { item: Item }) {
   return (
     <a className="item" href={item.href} target="_blank" rel="noopener noreferrer">
       {item.logo ? (
-        <img className="logo" src={asset(item.logo)} alt="" width={40} height={40} loading="lazy" />
+        <img className="logo" src={asset(item.logo)} alt="" width={40} height={40} loading="lazy" decoding="async" />
       ) : (
         <span className="logo blank">{item.name[0]}</span>
       )}
       <span>
-        <span className="item-name">{item.name}</span>
-        {item.role && <span className="role">{item.role}</span>}
-        <span className="desc" style={{ display: "block" }}>
-          {item.description}
+        <span className="item-head">
+          <span className="item-name">{item.name}</span>
+          {item.role && <span className="role">{item.role}</span>}
         </span>
+        <span className="desc">{noBreakHyphens(item.description)}</span>
       </span>
     </a>
   )

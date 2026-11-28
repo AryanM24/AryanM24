@@ -21,10 +21,10 @@ export function More({
   return (
     <>
       {visible}
-      {open && hidden}
+      {open && <div className="more-body">{hidden}</div>}
       <p className="toggle-row">
         {open && sign}
-        <button className="toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <button type="button" className="toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
           {open ? less : more}
         </button>
       </p>
