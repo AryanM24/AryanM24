@@ -3,14 +3,15 @@
 import { useRef, useState } from "react"
 import { asset, type Item } from "@/lib/data"
 import { sfx } from "@/lib/sound"
+import { showPreview } from "@/components/Garden"
 
 // keep "pre-seed" / "first-aid" from splitting across lines on narrow screens
 const noBreakHyphens = (t: string) => t.replace(/(\w)-(\w)/g, "$1‑$2")
 
 type Spot = { i: number; top: number; height: number }
 
-// A list of rows with one shared highlight that slides between hovered rows,
-// plus a site preview that follows it on wide screens with a mouse.
+// A list of rows with one shared highlight that slides between hovered rows.
+// Hovering with a mouse also hangs that project's site on the garden's sign.
 export function HoverList({ items }: { items: Item[] }) {
   const [spot, setSpot] = useState<Spot | null>(null)
   const [snap, setSnap] = useState(true) // first highlight appears in place instead of sliding from the top
@@ -25,10 +26,10 @@ export function HoverList({ items }: { items: Item[] }) {
   const hide = () => {
     last.current = null
     setSpot(null)
+    showPreview(null)
   }
 
   const s = spot ?? { i: -1, top: 0, height: 0 }
-  const hasPreview = items.some((it) => it.preview)
 
   return (
     <div className="items" onPointerLeave={hide}>
@@ -48,6 +49,7 @@ export function HoverList({ items }: { items: Item[] }) {
           onPointerEnter={(e) => {
             if (e.pointerType !== "mouse") return
             show(i, e.currentTarget)
+            showPreview(item.preview ? asset(item.preview) : null)
             sfx.hover()
           }}
           onFocus={(e) => show(i, e.currentTarget)}
@@ -67,29 +69,6 @@ export function HoverList({ items }: { items: Item[] }) {
           </span>
         </a>
       ))}
-
-      {hasPreview && (
-        <div
-          className={`preview${spot && items[spot.i]?.preview ? " on" : ""}${snap ? " snap" : ""}`}
-          style={{ translate: `0 ${s.top + s.height / 2}px` }}
-          aria-hidden="true"
-        >
-          {items.map((it, i) =>
-            it.preview ? (
-              <img
-                key={it.name}
-                src={asset(it.preview)}
-                alt=""
-                width={400}
-                height={250}
-                loading="lazy"
-                decoding="async"
-                className={spot?.i === i ? "active" : undefined}
-              />
-            ) : null,
-          )}
-        </div>
-      )}
     </div>
   )
 }

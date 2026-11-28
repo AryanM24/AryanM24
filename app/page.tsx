@@ -1,8 +1,7 @@
 import { profile, intro, introVisible, experiences, projects, research, showFirst, type Item } from "@/lib/data"
 import { More } from "@/components/More"
-import { Dots } from "@/components/Dots"
 import { HoverList } from "@/components/HoverList"
-import { Panda } from "@/components/Panda"
+import { Garden } from "@/components/Garden"
 import { SoundFx } from "@/components/SoundFx"
 
 // "**word**" -> <strong>word</strong>
@@ -27,10 +26,13 @@ export default function Home() {
   const paras = (list: string[]) => list.map((p) => <p key={p}>{rich(p)}</p>)
 
   return (
-    <>
-      <Dots />
+    <div className="layout">
       <SoundFx />
-      <main className="page">
+      <aside className="garden-col" aria-label="A pixel bamboo garden where Aryan's panda lives">
+        <Garden />
+      </aside>
+
+      <main className="info">
         <header className="head">
           <h1 aria-label={profile.name}>
             {/* the caret mark stands in for the A */}
@@ -40,7 +42,6 @@ export default function Home() {
             </svg>
             <span aria-hidden="true">{profile.name.slice(1)}</span>
           </h1>
-          <Panda />
         </header>
 
         <div className="intro">
@@ -68,7 +69,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-    </>
+    </div>
   )
 }

@@ -17,7 +17,7 @@ export const intro = [
   "I started coding on my elementary school iPad, making **Scratch** games that mostly didn't work. One had a cat that was supposed to jump and instead fell through the floor every time. I showed it to everyone anyway. I still do that with everything I make, broken or not",
   "The best stuff I've built started with **friends** saying “wait, what if” and not letting it go. I like being around people who want to point tech at something that actually matters to someone, like a person figuring out first aid in a panic or a family trying to understand their money. That's how **AidSnap** and **KODA Finance** started",
   "I also love going places I've never been. **Hong Kong** and **Thailand** are next on the list, and my only real plan is to eat everything I can't pronounce and walk until my phone dies",
-  "If you want to build something together, the panda next to my name has my links. It might be busy eating",
+  "If you want to build something together, the panda in the garden has my links. He might be eating. He might be asleep",
 ]
 export const introVisible = 2
 
