@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 
 // Dot-matrix backdrop: a fixed 6px grid, dot density follows a soft noise field,
 // heavier toward the edges so the text column stays calm.
-const COLORS = ["#ff6b2c", "#f3efe8", "#f3efe8", "#8a847b"] // launch orange + paper
+const COLORS = ["#89d16f", "#5f9a4d", "#f2f0e7", "#797d76"] // bamboo greens + panda white
 
 export function Dots() {
   const ref = useRef<HTMLCanvasElement>(null)

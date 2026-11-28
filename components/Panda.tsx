@@ -51,12 +51,12 @@ const BLINK = SIT.map((r, y) => (y === 6 ? "WWKKKKWWWWKKKKWW" : r))
 const EAT_A = SIT.map((r, y) => (y === 11 ? "..KWWWKKKKWWWK.." : y === 12 ? ".KWWWWKKKKWWWWK." : r))
 const EAT_B = EAT_A.map((r, y) => (y === 9 ? "..WWWWWmmWWWWW.." : r))
 
-const COLORS: Record<string, string> = { K: "#4a4541", W: "#f3efe8", e: "#f3efe8", n: "#1c1917", m: "#1c1917" }
-const BAMBOO = { stalk: "#7cb36a", node: "#4f7f43", leaf: "#9fd18b" }
+const COLORS: Record<string, string> = { K: "#3d3f3b", W: "#f2efe6", e: "#f2efe6", n: "#141713", m: "#141713" }
+const BAMBOO = { stalk: "#86c46e", node: "#4f8442", leaf: "#b4e09c" }
 
-const PX = 2 // css px per sprite pixel
-const SW = 40 // the panda's box: widest sprite (walk, 20 cells)
-const H = 36 // canvas height in css px
+const PX = 3 // css px per sprite pixel
+const SW = 60 // the panda's box: widest sprite (walk, 20 cells)
+const H = 54 // canvas height in css px; taller than its layout box so it stands above the text
 
 type Mode = "walk" | "sit" | "eat" | "sniff"
 type Stick = { x: number; len: number }
@@ -261,7 +261,7 @@ export function Panda() {
       if (mode === "eat" && eating && !held) drawHeld(ctx, eating)
 
       // the button follows the panda so hover and tap land on it
-      btn.current!.style.translate = `${Math.round(x) - 4}px 0`
+      btn.current!.style.translate = `${Math.round(x)}px 0`
     }
     raf = requestAnimationFrame(frame)
 
@@ -280,13 +280,15 @@ export function Panda() {
 
   useEffect(() => setSoundState(soundOn()), [])
 
-  /* ── bubble ── */
+  /* ── links, as a little iMessage thread from the panda ── */
+  const [typing, setTyping] = useState(true)
+
   const place = useCallback(() => {
-    // keep the bubble on screen, centered on the panda when there's room
+    // keep the thread on screen, starting under the panda when there's room
     const b = btn.current!.getBoundingClientRect()
     const w = wrap.current!.getBoundingClientRect()
-    const bw = Math.min(232, window.innerWidth - 24)
-    const left = Math.max(12, Math.min(window.innerWidth - bw - 12, b.left + b.width / 2 - bw / 2))
+    const tw = Math.min(280, window.innerWidth - 24)
+    const left = Math.max(12, Math.min(window.innerWidth - tw - 12, b.left + 8))
     setBubbleX(left - w.left)
   }, [])
 
@@ -294,9 +296,21 @@ export function Panda() {
     window.clearTimeout(closeTimer.current)
     if (openRef.current) return
     place()
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    setTyping(!reduce)
     setOpen(true)
     sfx.open()
   }, [place])
+
+  // the panda "types" for a beat, then the messages land
+  useEffect(() => {
+    if (!open || !typing) return
+    const t = window.setTimeout(() => {
+      setTyping(false)
+      sfx.receive()
+    }, 650)
+    return () => window.clearTimeout(t)
+  }, [open, typing])
 
   const hide = useCallback((now = false) => {
     window.clearTimeout(closeTimer.current)
@@ -307,7 +321,7 @@ export function Panda() {
       sfx.close()
     }
     if (now) go()
-    else closeTimer.current = window.setTimeout(go, 220) // time to move the mouse into the bubble
+    else closeTimer.current = window.setTimeout(go, 220) // time to move the mouse into the thread
   }, [])
 
   // close on outside tap and Escape
@@ -332,6 +346,8 @@ export function Panda() {
   }, [open, hide])
 
   const mouseOnly = (fn: () => void) => (e: React.PointerEvent) => e.pointerType === "mouse" && fn()
+  const handle = profile.links.github.replace("https://", "")
+  const linkedin = profile.links.linkedin.replace("https://www.", "").replace(/\/$/, "")
 
   return (
     <div className="panda" ref={wrap}>
@@ -357,32 +373,47 @@ export function Panda() {
       <div
         ref={bubble}
         id={id}
-        className={`bubble${open ? " on" : ""}`}
+        className="thread"
         style={{ left: bubbleX }}
         onPointerEnter={mouseOnly(show)}
         onPointerLeave={mouseOnly(() => !pinned && hide())}
         hidden={!open}
+        role="group"
+        aria-label="Aryan's links"
       >
-        <p className="bubble-title">hi, I keep aryan&apos;s links</p>
-        <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-        <a href={`mailto:${profile.email}`}>Email</a>
-        <button
-          type="button"
-          className="bubble-sound"
-          aria-pressed={sound}
-          onClick={() => {
-            unlock()
-            setSound(!sound)
-            setSoundState(!sound)
-          }}
-        >
-          sound {sound ? "on" : "off"}
-        </button>
+        {typing ? (
+          <div className="msg typing tail" aria-label="typing">
+            <i />
+            <i />
+            <i />
+          </div>
+        ) : (
+          <>
+            <p className="msg">hey, I&apos;m aryan&apos;s panda</p>
+            <p className="msg">you can find him here</p>
+            <a className="msg link" href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              {handle}
+            </a>
+            <a className="msg link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              {linkedin}
+            </a>
+            <a className="msg link tail" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <button
+              type="button"
+              className="receipt"
+              aria-pressed={sound}
+              onClick={() => {
+                unlock()
+                setSound(!sound)
+                setSoundState(!sound)
+              }}
+            >
+              Sound {sound ? "on" : "off"}
+            </button>
+          </>
+        )}
       </div>
     </div>
   )

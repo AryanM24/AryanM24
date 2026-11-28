@@ -1,12 +1,14 @@
 :root {
-  /* brand kit: ink, paper, launch orange */
-  --bg: oklch(0.145 0.004 60);
-  --raised: oklch(0.21 0.006 60);
-  --text: oklch(0.74 0.008 70);
-  --strong: oklch(0.95 0.008 80);
-  --muted: oklch(0.56 0.008 70);
-  --accent: oklch(0.7 0.19 42);
-  --line: oklch(0.95 0.01 80 / 0.08);
+  /* panda kit: fur black, fur white, bamboo green */
+  --bg: oklch(0.155 0.007 150);
+  --raised: oklch(0.215 0.009 150);
+  --text: oklch(0.77 0.012 120);
+  --strong: oklch(0.955 0.012 95);
+  --muted: oklch(0.585 0.012 135);
+  --accent: oklch(0.79 0.15 138);
+  --accent-soft: oklch(0.79 0.15 138 / 0.08);
+  --line: oklch(0.955 0.012 95 / 0.08);
+  --bubble: #262628; /* iMessage received, dark mode */
   --font: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -213,8 +215,8 @@ strong {
   position: absolute;
   inset: 0 0 auto;
   border-radius: 12px;
-  background: oklch(1 0 0 / 0.05);
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.04);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px oklch(0.79 0.15 138 / 0.1);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -292,7 +294,7 @@ strong {
 /* touch: the row itself lights up while pressed */
 @media (hover: none) {
   .item:active {
-    background: oklch(1 0 0 / 0.05);
+    background: var(--accent-soft);
   }
 }
 
@@ -473,112 +475,175 @@ strong {
 
 .panda {
   position: relative;
+  z-index: 2;
   flex: 1;
-  min-width: 64px;
-  max-width: 220px;
+  min-width: 72px;
+  max-width: 280px;
   height: 36px;
 }
 
 .panda canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   display: block;
-  height: 36px;
+  height: 54px;
   image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .panda-hit {
   position: absolute;
   left: 0;
-  bottom: -4px;
-  width: 48px;
-  height: 44px;
+  bottom: 0;
+  width: 60px;
+  height: 54px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: none;
   cursor: pointer;
   touch-action: manipulation;
 }
 
-.bubble {
+/* ───────── iMessage thread ───────── */
+
+.thread {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 14px);
   z-index: 20;
-  display: grid;
-  width: min(232px, calc(100vw - 24px));
-  padding: 8px;
-  border-radius: 14px;
-  background: var(--raised);
-  box-shadow:
-    inset 0 0 0 1px oklch(1 0 0 / 0.08),
-    0 20px 40px -12px oklch(0 0 0 / 0.6);
-  font-size: 15px;
-  line-height: 1.4;
-  letter-spacing: 0;
-  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: min(280px, calc(100vw - 24px));
+  padding-left: 8px; /* room for the tail */
+  font-family: -apple-system, "SF Pro Text", BlinkMacSystemFont, var(--font);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: normal;
 }
 
-.bubble[hidden] {
+.thread[hidden] {
   display: none;
 }
 
-.bubble-title {
-  padding: 6px 10px 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
+.msg {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 18px;
+  background: var(--bubble);
+  color: #fff;
+  overflow-wrap: anywhere;
 }
 
-.bubble a,
-.bubble-sound {
+/* iMessage tail on the last bubble */
+.msg.tail {
+  border-bottom-left-radius: 6px;
+}
+
+.msg.tail::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 0;
+  width: 14px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M8 0H14V18C9.5 18 4.5 17 0 15C4.5 14.2 8 10 8 0Z' fill='%23262628'/%3E%3C/svg%3E") no-repeat;
+}
+
+.msg.link {
   display: flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 10px;
-  border-radius: 8px;
-  color: var(--strong);
-  transition: background-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+  min-height: 38px;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: oklch(1 0 0 / 0.45);
+  text-underline-offset: 3px;
+  touch-action: manipulation;
+  transition: background-color var(--dur-quick) var(--ease-out);
 }
 
-.bubble a:active,
-.bubble-sound:active {
-  background: oklch(1 0 0 / 0.06);
+.msg.link:active {
+  background: #333336;
 }
 
-.bubble-sound {
-  margin-top: 4px;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 8px 8px;
-  background: none;
-  font: inherit;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-  text-align: left;
+@media (pointer: coarse) {
+  .msg.link {
+    min-height: 44px;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .bubble a:hover {
-    background: oklch(1 0 0 / 0.06);
-    color: var(--accent);
-  }
-
-  .bubble-sound:hover {
-    color: var(--strong);
+  .msg.link:hover {
+    background: #303033;
   }
 }
 
+.receipt {
+  align-self: flex-start;
+  margin: 2px 0 0 6px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  color: oklch(0.65 0 0);
+  cursor: pointer;
+}
+
+.receipt:hover {
+  color: var(--strong);
+}
+
+/* typing indicator */
+.msg.typing {
+  display: flex;
+  gap: 4px;
+  padding: 13px 14px;
+}
+
+.msg.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8e8e93;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pop {
+  @keyframes dot {
+    0%, 60%, 100% { opacity: 0.35; translate: 0 0; }
+    30% { opacity: 1; translate: 0 -2px; }
+  }
+
+  .msg.typing i {
+    animation: dot 900ms ease-in-out infinite;
+  }
+
+  .msg.typing i:nth-child(2) { animation-delay: 150ms; }
+  .msg.typing i:nth-child(3) { animation-delay: 300ms; }
+
+  /* messages land one after another, growing from the panda's side */
+  @keyframes land {
     from {
       opacity: 0;
-      scale: 0.97;
-      translate: 0 -4px;
+      scale: 0.92;
+      translate: 0 4px;
     }
   }
 
-  .bubble.on {
-    animation: pop var(--dur-fast) var(--ease-out);
+  .thread > * {
+    transform-origin: bottom left;
+    animation: land var(--dur-fast) var(--ease-out) both;
   }
+
+  .thread > :nth-child(2) { animation-delay: 70ms; }
+  .thread > :nth-child(3) { animation-delay: 140ms; }
+  .thread > :nth-child(4) { animation-delay: 210ms; }
+  .thread > :nth-child(5) { animation-delay: 280ms; }
+  .thread > :nth-child(6) { animation-delay: 340ms; }
 }

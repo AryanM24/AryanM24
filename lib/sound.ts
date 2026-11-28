@@ -68,6 +68,11 @@ export const sfx = {
     tone(880, 0.08, 0.035, "sine")
     tone(587, 0.1, 0.03, "sine", undefined, 0.05)
   },
+  // soft two-note chime when the panda's messages arrive
+  receive: () => {
+    tone(1175, 0.12, 0.03, "sine")
+    tone(1568, 0.16, 0.028, "sine", undefined, 0.08)
+  },
   munch: () => crunch(0.05, 1800 + Math.random() * 900),
   sniff: () => crunch(0.015, 3200),
 }
