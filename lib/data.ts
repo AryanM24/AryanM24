@@ -13,8 +13,8 @@ export const profile = {
 // The first `introVisible` paragraphs show by default, the rest sit behind "show more".
 export const intro = [
   "Hey, I'm Aryan",
-  "I'm the CTO of **AidSnap**, an AI assistant for first-aid guidance",
-  "I like taking an idea all the way to something people can actually use. That's how **Drift**, **Folio**, **KODA Finance** and **Mittal Tutoring** happened, and it's how the next thing will happen too",
+  "I'm a **founding engineer at Drift**, a personal assistant that works across your mail, calendar and tasks and talks to you over web chat and iMessage. It's where most of my time goes",
+  "I like taking an idea all the way to something people can actually use. That's how **AidSnap** (where I'm CTO), **KODA Finance** and **Folio** happened, and it's how the next thing will happen too",
   "Outside of building, I'm on **FRC**, in business club and the finance club, and always down to talk about AI, fintech or whatever you're working on",
   "I'm in the  and want to keep building things that **reach a lot of people**",
 ]
@@ -30,21 +30,15 @@ export type Item = {
 
 export const experiences: Item[] = [
   {
-    name: "Mittal Tutoring",
-    role: "Founder",
-    description: "project-based python lessons, $3k+ revenue",
-    href: "https://mittaltutoring.vercel.app",
-    logo: "/media/logos/mittal.webp",
-  },
-]
-
-export const projects: Item[] = [
-  {
     name: "Drift",
+    role: "Founding Engineer",
     description: "a personal assistant for your mail, calendar and tasks, over web chat and imessage",
     href: "https://www.usedrift.us",
     logo: "/media/logos/drift.webp",
   },
+]
+
+export const projects: Item[] = [
   {
     name: "AidSnap",
     role: "Co-Founder & CTO",
