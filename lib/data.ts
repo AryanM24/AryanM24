@@ -13,10 +13,11 @@ export const profile = {
 // The first `introVisible` paragraphs show by default, the rest sit behind "show more".
 export const intro = [
   "Hey, I'm Aryan",
-  "I'm a **founding engineer at Drift**, a personal assistant that works across your mail, calendar and tasks and talks to you over web chat and iMessage. It's where most of my time goes",
-  "I like taking an idea all the way to something people can actually use. That's how **AidSnap** (where I'm CTO), **KODA Finance** and **Folio** happened, and it's how the next thing will happen too",
-  "Outside of building, I'm on **FRC**, in business club and the finance club, and always down to talk about AI, fintech or whatever you're working on",
-  "I'm in the  and want to keep building things that **reach a lot of people**",
+  "Most of my time right now goes to **Drift**, where I'm a founding engineer. It's a personal agent you text. It remembers what you tell it, works inside the apps you already use, and writes back when you message it",
+  "The first thing I built that people actually relied on was an inventory app for my **robotics team**. Forty-something people pulling from the same bins meant tools vanished every week. After the app, they stopped vanishing, and I've been chasing that feeling since. It's how **AidSnap**, **KODA Finance** and **Folio** happened",
+  "Outside of code, a friend and I DJ sweet sixteens, which is mostly the skill of noticing a dance floor is dying before anyone else does. I also play guitar, mostly to wind down after a long day of building",
+  "This summer I was at **Rutgers WINLAB** measuring when a city-scale AI agent is confident and wrong, and now I lead a team testing how AI agents in schools get hijacked by instructions hidden inside documents",
+  "If you're building something, or you know a song that saves a dead dance floor, my email's at the bottom",
 ]
 export const introVisible = 2
 
@@ -32,7 +33,7 @@ export const experiences: Item[] = [
   {
     name: "Drift",
     role: "Founding Engineer",
-    description: "a personal assistant for your mail, calendar and tasks, over web chat and imessage",
+    description: "a proactive, private personal agent you can text. it remembers what you tell it and works across the apps you already use",
     href: "https://www.usedrift.us",
     logo: "/media/logos/drift.webp",
   },

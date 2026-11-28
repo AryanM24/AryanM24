@@ -16,7 +16,7 @@
   <text x="86" y="174" class="sans" font-size="18" fill="#b5afa6">Aryan Mittal, shipping</text>
   <text x="64" y="244" class="sans" font-size="58" font-weight="500" letter-spacing="-2" fill="#f3efe8">I build products</text>
   <text x="64" y="308" class="sans" font-size="58" font-weight="500" letter-spacing="-2" fill="#f3efe8">and ship them<tspan fill="#ff6b2c">.</tspan></text>
-  <text x="64" y="364" class="sans" font-size="18" fill="#8a847b">Founding engineer at Drift · </text>
+  <text x="64" y="364" class="sans" font-size="18" fill="#8a847b">Founding engineer at Drift</text>
 
   <!-- right: ship log -->
   <g transform="translate(664 56)">

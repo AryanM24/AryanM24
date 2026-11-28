@@ -10,7 +10,7 @@ I go from idea to something people can use, then do it again. Right now that's *
 
 | | Ship | What it is | Role | Proof |
 |:-:|---|---|---|---|
-| 🟢 | **[Drift](https://www.usedrift.us)** | Personal assistant for mail, calendar and tasks, over web chat and iMessage | Founding engineer | Main focus |
+| 🟢 | **[Drift](https://www.usedrift.us)** | A proactive, private personal agent you can text | Founding engineer | Main focus |
 | 🟢 | **[AidSnap](https://www.aidsnap.com)** | AI first-aid guidance, on [Android](https://play.google.com/store/apps/details?id=com.aidsnap.app) | Co-founder, CTO | $1.5K+ pre-seed · Blue Ocean Top 100 |
 | 🟢 | **[KODA Finance](https://www.kodafinance.com)** | Wealth management and investment tracking | Builder | [Live app](https://app.kodafinance.com) |
 | 🟢 | **[Folio](https://github.com/AryanM24/folio)** | Every file you edit in one native Mac app | Builder | Open source |
@@ -27,7 +27,6 @@ I go from idea to something people can use, then do it again. Right now that's *
 ```diff
 + Building Drift as a founding engineer
 + Growing AidSnap past the pre-seed
-+ Picking a college to build at
 ```
 
 ### Reach me
